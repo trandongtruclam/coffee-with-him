@@ -1,14 +1,21 @@
 // tailwind.config.js
-const {heroui} = require("@heroui/theme");
-
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    "./node_modules/@heroui/theme/dist/components/(button|ripple|spinner).js",
+    "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./components/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        'caveat': ['var(--font-caveat)', 'cursive'],
+        'pacifico': ['var(--font-pacifico)', 'cursive'],
+        'nunito': ['var(--font-nunito)', 'sans-serif'],
+      },
+    },
   },
-  darkMode: "class",
-  plugins: [heroui()],
+  plugins: [require("daisyui")],
+  daisyui: {
+    themes: ["valentine"],
+  },
 };
